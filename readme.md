@@ -101,6 +101,31 @@ hidpi list        # 선택 가능한 전체 모드
 기본 논리 해상도는 `HIDPI_LOGICAL` 환경변수로, 멀티 모니터는 `-d <id>` 로 지정한다.
 제거는 `install-hidpi.sh --uninstall`.
 
+## install-ac-nosleep (mac)
+
+전원 어댑터가 연결된 동안에는 **덮개를 닫아도** 잠들지 않게 한다. 배터리로 바뀌면 원래 설정대로 잔다.
+
+- install
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rimgosu/script/refs/heads/main/install-ac-nosleep.sh | sudo bash
+```
+
+- 확인 (전원 연결 시 `SleepDisabled 1`)
+
+```sh
+pmset -g | grep SleepDisabled
+```
+
+- 제거
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rimgosu/script/refs/heads/main/install-ac-nosleep.sh | sudo bash -s -- --uninstall
+```
+
+`pmset disablesleep` 은 전원/배터리를 구분하지 못해서, LaunchDaemon 이 10초마다 전원 상태를 보고 켜고 끈다.
+덮개가 닫힌 채 전원이 뽑히면 바로 재운다.
+
 ## install another apps
 
 - install claude code
